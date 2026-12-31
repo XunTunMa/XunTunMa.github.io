@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XunTunMa Gaming — Official Links</title>
+  <meta name="description" content="Official link hub for XunTunMa Gaming — PC Gamer, Story-Driven Livestreams & Cinema Gaming Edits on YouTube, Twitch, Kick, Discord, Instagram, Threads & Facebook." />
+  <meta name="theme-color" content="#05080f" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xuntunma.github.io/" />
+  <meta property="og:title" content="XunTunMa Gaming — Official Links" />
+  <meta property="og:description" content="PC Gamer • Story-Driven Streams & Cinema Edits | YouTube, Twitch, Kick, Discord, Instagram, Threads & Facebook." />
+  <meta property="og:image" content="https://xuntunma.github.io/assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="XunTunMa Gaming — Official Links" />
+  <meta name="twitter:description" content="PC Gamer • Story-Driven Streams & Cinema Edits | All official XunTunMa Gaming channels in one place." />
+  <meta name="twitter:image" content="https://xuntunma.github.io/assets/og-preview.jpg" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #04070d;
+      --cyan: #38bdf8;
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --glass-bg: rgba(16, 24, 40, 0.76);
+      --glass-bg-hover: rgba(24, 35, 58, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --text-main: #ffffff;
+      --text-sub: #dbe4f0;
+      --text-muted: #9fb0c7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Atmospheric Dark Bokeh + Carbon Hex Mesh Background */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 84% 18%, rgba(250, 204, 21, 0.17) 0%, transparent 44%),
+        radial-gradient(circle at 50% 78%, rgba(14, 165, 233, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 15% 88%, rgba(245, 158, 11, 0.11) 0%, transparent 42%),
+        linear-gradient(180deg, #050a14 0%, #070b14 48%, #04060b 100%);
+    }
+
+    /* Subtle Hex Carbon Pattern matching XTM Channel Banner */
+    .bg-layer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        radial-gradient(rgba(250, 204, 21, 0.16) 1px, transparent 1px);
+      background-size: 34px 34px;
+      background-position: 0 0, 17px 17px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 10%, transparent 80%);
+    }
+
+    /* Ambient floating glowing bokeh orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.45;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -60px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+    }
+    .orb-2 {
+      width: 320px; height: 320px;
+      top: 60px; right: -80px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.45), transparent 70%);
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 280px; height: 280px;
+      bottom: -80px; left: 30%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.35), transparent 70%);
+      animation-delay: -10s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 32px) scale(1.08); }
+    }
+
+    canvas#sparks {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.58;
+    }
+
+    /* Main Centered Container */
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 18px 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Utility Controls (Share Left / Subscribe Pill Right) */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .glass-pill.icon-only {
+      width: 40px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .glass-pill:hover {
+      background: rgba(25, 36, 62, 0.85);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-pill.sub-pill {
+      border-color: rgba(239, 68, 68, 0.42);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(15, 23, 42, 0.72));
+    }
+    .glass-pill.sub-pill:hover {
+      border-color: rgba(248, 113, 113, 0.8);
+      box-shadow: 0 6px 24px rgba(239, 68, 68, 0.32);
+    }
+
+    /* Profile Header */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      margin-bottom: 22px;
+      animation: fadeUp 0.45s ease;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 3.5px;
+      margin-bottom: 14px;
+      background: conic-gradient(from 180deg, var(--cyan), var(--gold), #0ea5e9, var(--amber), var(--cyan));
+      box-shadow:
+        0 0 28px rgba(56, 189, 248, 0.28),
+        0 0 38px rgba(250, 204, 21, 0.16),
+        0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 3px solid #050912;
+      background: #070b14;
+    }
+
+    .name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Outfit', 'DM Sans', sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(95deg, #ffffff 10%, #bae6fd 58%, #fef08a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge-verified {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+    }
+
+    .handle-tag {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      opacity: 0.92;
+    }
+
+    .bio {
+      max-width: 440px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      font-weight: 400;
+    }
+
+    /* Minimalist White Outline Social Icon Row (bio.link-inspired, XTM glow!) */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.55s ease;
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s cubic-bezier(.22, 1, .36, 1), color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .social-icon svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.07);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .social-icon.yt:hover { color: #ff3b3b; border-color: rgba(255, 59, 59, 0.65); box-shadow: 0 0 20px rgba(255, 59, 59, 0.35); }
+    .social-icon.dc:hover { color: #7289da; border-color: rgba(114, 137, 218, 0.65); box-shadow: 0 0 20px rgba(88, 101, 242, 0.38); }
+    .social-icon.tw:hover { color: #a970ff; border-color: rgba(169, 112, 255, 0.65); box-shadow: 0 0 20px rgba(145, 70, 255, 0.38); }
+    .social-icon.kk:hover { color: #53fc18; border-color: rgba(83, 252, 24, 0.65); box-shadow: 0 0 20px rgba(83, 252, 24, 0.32); }
+    .social-icon.ig:hover { color: #f472b6; border-color: rgba(244, 114, 182, 0.65); box-shadow: 0 0 20px rgba(225, 48, 108, 0.35); }
+    .social-icon.th:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.65); box-shadow: 0 0 20px rgba(255, 255, 255, 0.25); }
+    .social-icon.fb:hover { color: #60a5fa; border-color: rgba(96, 165, 250, 0.65); box-shadow: 0 0 20px rgba(24, 119, 242, 0.38); }
+
+    /* Links Stack */
+    .links-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      animation: fadeUp 0.6s ease;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 6px;
+      margin-top: 6px;
+      margin-bottom: -3px;
+    }
+
+    /* Featured Cinema Video Card */
+    .featured-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 24px rgba(250, 204, 21, 0.08);
+      transition: transform 0.22s cubic-bezier(.22, 1, .36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(250, 204, 21, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 32px rgba(250, 204, 21, 0.18);
+    }
+
+    .feat-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #090d16;
+    }
+
+    .feat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .featured-card:hover .feat-thumb img {
+      transform: scale(1.04);
+    }
+
+    .feat-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 7, 13, 0.12) 0%, rgba(4, 7, 13, 0.05) 45%, rgba(6, 10, 18, 0.85) 100%);
+    }
+
+    .feat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b0f19;
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .feat-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(220, 38, 38, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.55);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .featured-card:hover .feat-play {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: #ef4444;
+    }
+
+    .feat-body {
+      padding: 13px 16px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feat-title {
+      font-family: 'Outfit', 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .feat-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Standard Full-Width Link Pill Button */
+    .link-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(.22, 1, .36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 22px rgba(56, 189, 248, 0.14);
+    }
+
+    .link-btn .btn-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .link-btn .btn-ico svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .link-btn .btn-text {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .link-btn .btn-title {
+      font-family: 'Outfit', 'DM Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .link-btn .btn-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-btn .arrow {
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .link-btn:hover .arrow {
+      transform: translateX(3px);
+      color: #ffffff;
+    }
+
+    /* Platform-specific accents */
+    .btn-yt .btn-ico { color: #ff3b3b; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.3); }
+    .btn-yt:hover { border-color: rgba(239, 68, 68, 0.6); box-shadow: 0 12px 30px rgba(239, 68, 68, 0.2); }
+
+    .btn-dc .btn-ico { color: #818cf8; background: rgba(88, 101, 242, 0.16); border-color: rgba(88, 101, 242, 0.32); }
+    .btn-dc:hover { border-color: rgba(129, 140, 248, 0.65); box-shadow: 0 12px 30px rgba(88, 101, 242, 0.22); }
+
+    .btn-tw .btn-ico { color: #c084fc; background: rgba(145, 70, 255, 0.16); border-color: rgba(145, 70, 255, 0.32); }
+    .btn-tw:hover { border-color: rgba(168, 85, 247, 0.65); box-shadow: 0 12px 28px rgba(145, 70, 255, 0.22); }
+
+    .btn-kk .btn-ico { color: #53fc18; background: rgba(83, 252, 24, 0.12); border-color: rgba(83, 252, 24, 0.32); }
+    .btn-kk:hover { border-color: rgba(83, 252, 24, 0.65); box-shadow: 0 12px 28px rgba(83, 252, 24, 0.18); }
+
+    /* Split 2-Column Live Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .split-grid > * { min-width: 0; }
+
+    .split-grid .link-btn {
+      padding: 13px 14px;
+      gap: 11px;
+    }
+
+    .split-grid .link-btn .btn-ico {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* Compact 3-Column Social Strip */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .tri-grid > * { min-width: 0; }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 8px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mini-card svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mini-card span {
+      font-family: 'Outfit', 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mini-card small {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -4px;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+    }
+    .mini-ig:hover { border-color: rgba(244, 114, 182, 0.6); box-shadow: 0 8px 22px rgba(225, 48, 108, 0.22); }
+    .mini-ig svg { color: #f472b6; }
+    .mini-th:hover { border-color: rgba(255, 255, 255, 0.5); box-shadow: 0 8px 22px rgba(255, 255, 255, 0.14); }
+    .mini-th svg { color: #f8fafc; }
+    .mini-fb:hover { border-color: rgba(96, 165, 250, 0.6); box-shadow: 0 8px 22px rgba(24, 119, 242, 0.22); }
+    .mini-fb svg { color: #60a5fa; }
+
+    /* Footer (100% XTM — ZERO third-party watermark!) */
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(148, 163, 184, 0.62);
+    }
+
+    footer strong {
+      color: rgba(250, 204, 21, 0.78);
+      font-weight: 700;
+    }
+
+    /* Toast Notification for Share Copy */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 20;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 440px) {
+      .split-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .split-grid .link-btn { padding: 12px 11px; gap: 9px; }
+      .split-grid .link-btn .btn-ico { width: 34px; height: 34px; }
+      .split-grid .link-btn .btn-title { font-size: 14px; }
+      .split-grid .link-btn .btn-sub { font-size: 11px; }
+      h1 { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .profile, .social-row, .links-stack { animation: none; }
+      canvas#sparks { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+
+  <main class="page-wrap">
+    <!-- Top Utility Controls -->
+    <div class="top-bar">
+      <button type="button" class="glass-pill icon-only" id="shareBtn" aria-label="Share XunTunMa Gaming link hub" title="Share link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+      </button>
+
+      <a class="glass-pill sub-pill" href="https://www.youtube.com/@XunTunMaGaming?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#ff4545">
+          <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+        </svg>
+        <span>Subscribe</span>
+      </a>
+    </div>
+
+    <!-- Profile Identity -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <img src="assets/avatar.jpg" alt="XunTunMa Gaming Avatar" width="112" height="112" />
+      </div>
+      <div class="name-row">
+        <h1>XunTunMa Gaming</h1>
+        <svg class="badge-verified" viewBox="0 0 24 24" fill="none" aria-label="Official Creator">
+          <circle cx="12" cy="12" r="10" fill="#38bdf8"/>
+          <path d="M8.5 12.4l2.3 2.3 4.8-5.1" stroke="#04070d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="handle-tag">@XunTunMaGaming</div>
+      <p class="bio">PC Gamer • Story-Driven Livestreams &amp; Cinema Edits<br />Marvel's Spider-Man Trilogy &amp; Action RPGs • Daily Shorts</p>
+    </header>
+
+    <!-- Minimalist Social Icon Bar -->
+    <nav class="social-row" aria-label="Social profiles">
+      <a class="social-icon yt" href="https://www.youtube.com/@XunTunMaGaming" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="4"/>
+          <polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="social-icon dc" href="https://discord.gg/Ycv6ZKsxdJ" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.27 5.33A18.1 18.1 0 0 0 14.8 3.94a.07.07 0 0 0-.07.03c-.19.34-.41.79-.56 1.14a16.8 16.8 0 0 0-5.04 0c-.15-.36-.37-.8-.57-1.14a.07.07 0 0 0-.07-.03 18.06 18.06 0 0 0-4.47 1.39.06.06 0 0 0-.03.02C1.15 9.61.37 13.78.75 17.89a.08.08 0 0 0 .03.05 18.2 18.2 0 0 0 5.49 2.77.07.07 0 0 0 .08-.03c.42-.58.8-1.19 1.12-1.83a.07.07 0 0 0-.04-.1 12 12 0 0 1-1.71-.82.07.07 0 0 1-.01-.12c.12-.09.23-.18.34-.27a.07.07 0 0 1 .07-.01c3.59 1.64 7.48 1.64 11.03 0a.07.07 0 0 1 .07.01c.11.09.22.18.34.27a.07.07 0 0 1-.01.12c-.55.32-1.12.6-1.71.82a.07.07 0 0 0-.04.1c.33.64.7 1.25 1.12 1.83a.07.07 0 0 0 .08.03 18.14 18.14 0 0 0 5.5-2.77.07.07 0 0 0 .03-.05c.46-4.74-.77-8.87-3.25-12.54a.06.06 0 0 0-.03-.02zM8.52 15.38c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.11 0 1.99 1 1.97 2.21 0 1.22-.87 2.21-1.97 2.21zm7.29 0c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.11 0 1.99 1 1.97 2.21 0 1.22-.86 2.21-1.97 2.21z"/>
+        </svg>
+      </a>
+      <a class="social-icon tw" href="https://www.twitch.tv/xuntunma" target="_blank" rel="noopener noreferrer" aria-label="Twitch" title="Twitch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/>
+          <line x1="11" y1="7" x2="11" y2="12"/>
+          <line x1="16" y1="7" x2="16" y2="12"/>
+        </svg>
+      </a>
+      <a class="social-icon kk" href="https://kick.com/xuntunma" target="_blank" rel="noopener noreferrer" aria-label="Kick" title="Kick">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 3h5.2v6.1L14.9 3H20l-6.6 7.5L20.5 21h-5.3l-5.3-7.6-.7.8V21H4V3z"/>
+        </svg>
+      </a>
+      <a class="social-icon ig" href="https://www.instagram.com/xuntunma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+          <circle cx="12" cy="12" r="4.2"/>
+          <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="social-icon th" href="https://www.threads.com/@xuntunma" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12a7 7 0 1 0-2.6 5.45"/>
+          <path d="M15.4 12.1c0 2.1-1.3 3.4-3.3 3.4-1.8 0-3-1.1-3-2.6 0-1.6 1.4-2.5 3.3-2.5 1.1 0 2.1.2 2.9.6"/>
+          <path d="M15.4 12.1V9.9c0-2-1.2-3.2-3.3-3.2-1.5 0-2.6.6-3.2 1.6"/>
+          <path d="M15.4 11.4c1.9.7 3.6 2 3.6 4.1 0 2.7-2.6 4.5-6.6 4.5-4.7 0-8.4-3.2-8.4-8s3.6-8 8.3-8c3.7 0 6.5 1.9 7.5 4.8"/>
+        </svg>
+      </a>
+      <a class="social-icon fb" href="https://www.facebook.com/665719876631343" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <!-- Primary Cards & Buttons -->
+    <section class="links-stack" aria-label="Official channel links">
+      <div class="section-label">Featured Cinema Edit</div>
+
+      <a class="featured-card" href="https://youtu.be/NkOp2soIHrY" target="_blank" rel="noopener noreferrer">
+        <div class="feat-thumb">
+          <span class="feat-badge">🎬 Movie Cut • 12 Min</span>
+          <img src="assets/featured-be-greater.jpg" alt="Marvel's Spider-Man: BE GREATER Complete Story Mashup" loading="eager" />
+          <div class="feat-play" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" style="margin-left:3px">
+              <polygon points="5,3 20,12 5,21"/>
+            </svg>
+          </div>
+        </div>
+        <div class="feat-body">
+          <div>
+            <div class="feat-title">Marvel's Spider-Man — BE GREATER</div>
+            <div class="feat-sub">Complete Main Story Mashup • Watch on YouTube</div>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#facc15;flex-shrink:0">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </div>
+      </a>
+
+      <div class="section-label">Watch &amp; Live Streams</div>
+
+      <a class="link-btn btn-yt" href="https://www.youtube.com/@XunTunMaGaming?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
+        <div class="btn-ico">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+        </div>
+        <div class="btn-text">
+          <div class="btn-title">YouTube — XunTunMa Gaming</div>
+          <div class="btn-sub">Daily Cinema Shorts &amp; Story PC Livestreams</div>
+        </div>
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+      <div class="split-grid">
+        <a class="link-btn btn-tw" href="https://www.twitch.tv/xuntunma" target="_blank" rel="noopener noreferrer">
+          <div class="btn-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/>
+              <line x1="11" y1="7" x2="11" y2="12"/>
+              <line x1="16" y1="7" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <div class="btn-title">Twitch</div>
+            <div class="btn-sub">@xuntunma</div>
+          </div>
+        </a>
+
+        <a class="link-btn btn-kk" href="https://kick.com/xuntunma" target="_blank" rel="noopener noreferrer">
+          <div class="btn-ico">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 3h5.2v6.1L14.9 3H20l-6.6 7.5L20.5 21h-5.3l-5.3-7.6-.7.8V21H4V3z"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <div class="btn-title">Kick</div>
+            <div class="btn-sub">kick.com/xuntunma</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="section-label">Community &amp; Socials</div>
+
+      <a class="link-btn btn-dc" href="https://discord.gg/Ycv6ZKsxdJ" target="_blank" rel="noopener noreferrer">
+        <div class="btn-ico">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.27 5.33A18.1 18.1 0 0 0 14.8 3.94a.07.07 0 0 0-.07.03c-.19.34-.41.79-.56 1.14a16.8 16.8 0 0 0-5.04 0c-.15-.36-.37-.8-.57-1.14a.07.07 0 0 0-.07-.03 18.06 18.06 0 0 0-4.47 1.39.06.06 0 0 0-.03.02C1.15 9.61.37 13.78.75 17.89a.08.08 0 0 0 .03.05 18.2 18.2 0 0 0 5.49 2.77.07.07 0 0 0 .08-.03c.42-.58.8-1.19 1.12-1.83a.07.07 0 0 0-.04-.1 12 12 0 0 1-1.71-.82.07.07 0 0 1-.01-.12c.12-.09.23-.18.34-.27a.07.07 0 0 1 .07-.01c3.59 1.64 7.48 1.64 11.03 0a.07.07 0 0 1 .07.01c.11.09.22.18.34.27a.07.07 0 0 1-.01.12c-.55.32-1.12.6-1.71.82a.07.07 0 0 0-.04.1c.33.64.7 1.25 1.12 1.83a.07.07 0 0 0 .08.03 18.14 18.14 0 0 0 5.5-2.77.07.07 0 0 0 .03-.05c.46-4.74-.77-8.87-3.25-12.54a.06.06 0 0 0-.03-.02zM8.52 15.38c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.11 0 1.99 1 1.97 2.21 0 1.22-.87 2.21-1.97 2.21zm7.29 0c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.11 0 1.99 1 1.97 2.21 0 1.22-.86 2.21-1.97 2.21z"/>
+          </svg>
+        </div>
+        <div class="btn-text">
+          <div class="btn-title">Join XTM Discord Server</div>
+          <div class="btn-sub">Hang out, live stream alerts &amp; gaming squad</div>
+        </div>
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+      <div class="tri-grid">
+        <a class="mini-card mini-ig" href="https://www.instagram.com/xuntunma/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Instagram</span>
+          <small>@xuntunma</small>
+        </a>
+
+        <a class="mini-card mini-th" href="https://www.threads.com/@xuntunma" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12a7 7 0 1 0-2.6 5.45"/>
+            <path d="M15.4 12.1c0 2.1-1.3 3.4-3.3 3.4-1.8 0-3-1.1-3-2.6 0-1.6 1.4-2.5 3.3-2.5 1.1 0 2.1.2 2.9.6"/>
+            <path d="M15.4 12.1V9.9c0-2-1.2-3.2-3.3-3.2-1.5 0-2.6.6-3.2 1.6"/>
+            <path d="M15.4 11.4c1.9.7 3.6 2 3.6 4.1 0 2.7-2.6 4.5-6.6 4.5-4.7 0-8.4-3.2-8.4-8s3.6-8 8.3-8c3.7 0 6.5 1.9 7.5 4.8"/>
+          </svg>
+          <span>Threads</span>
+          <small>@xuntunma</small>
+        </a>
+
+        <a class="mini-card mini-fb" href="https://www.facebook.com/665719876631343" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+          <span>Facebook</span>
+          <small>XunTunMa</small>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <strong>XTM</strong> &nbsp;•&nbsp; XunTunMa Gaming Official Hub
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied to clipboard!</div>
+
+  <script>
+    // Share button: native mobile share with desktop clipboard fallback
+    const shareBtn = document.getElementById('shareBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    shareBtn.addEventListener('click', async () => {
+      const url = 'https://xuntunma.github.io/';
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'XunTunMa Gaming — Official Links', url });
+          return;
+        } catch (e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Link copied: xuntunma.github.io');
+      } catch (e) {
+        showToast('https://xuntunma.github.io/');
+      }
+    });
+
+    // Ultra-lightweight ambient cyan & gold sparks canvas
+    const canvas = document.getElementById('sparks');
+    const ctx = canvas.getContext('2d');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReduced && ctx) {
+      let w, h, particles = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = Math.min(34, Math.floor(window.innerWidth / 28) + 12);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(Math.random() * 0.35 + 0.12),
+          gold: Math.random() > 0.55,
+          a: Math.random() * 0.55 + 0.2,
+          p: Math.random() * Math.PI * 2
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.p += 0.025;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          const alpha = p.a * (0.65 + 0.35 * Math.sin(p.p));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(250, 204, 21, ${alpha})`
+            : `rgba(56, 189, 248, ${alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+  </script>
+</body>
+</html>
