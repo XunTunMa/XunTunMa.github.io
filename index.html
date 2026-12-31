@@ -25,16 +25,16 @@
 
   <style>
     :root {
-      --bg-base: #04070d;
+      --bg-base: #020309;
       --cyan: #38bdf8;
       --gold: #facc15;
       --amber: #f59e0b;
-      --glass-bg: rgba(16, 24, 40, 0.76);
-      --glass-bg-hover: rgba(24, 35, 58, 0.90);
-      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-bg: rgba(8, 13, 26, 0.62);
+      --glass-bg-hover: rgba(16, 25, 48, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --text-main: #ffffff;
-      --text-sub: #dbe4f0;
-      --text-muted: #9fb0c7;
+      --text-sub: #e2e8f0;
+      --text-muted: #a9bbd2;
     }
 
     * {
@@ -53,65 +53,41 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Atmospheric Dark Bokeh + Carbon Hex Mesh Background */
+    /* Deep Universe / Cosmos / Milky Way Galaxy Background */
     .bg-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 84% 18%, rgba(250, 204, 21, 0.17) 0%, transparent 44%),
-        radial-gradient(circle at 50% 78%, rgba(14, 165, 233, 0.14) 0%, transparent 52%),
-        radial-gradient(circle at 15% 88%, rgba(245, 158, 11, 0.11) 0%, transparent 42%),
-        linear-gradient(180deg, #050a14 0%, #070b14 48%, #04060b 100%);
+      background-color: #020309;
     }
 
-    /* Subtle Hex Carbon Pattern matching XTM Channel Banner */
-    .bg-layer::before {
+    .bg-cosmos {
+      position: absolute;
+      inset: -4%;
+      background-image: url('assets/cosmos-bg.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: saturate(1.12) contrast(1.06);
+      animation: cosmosFloat 38s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    /* Subtle dark radial vignette so frosted glass cards & text stay ultra-crisp */
+    .bg-layer::after {
       content: "";
       position: absolute;
       inset: 0;
-      opacity: 0.22;
-      background-image:
-        radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
-        radial-gradient(rgba(250, 204, 21, 0.16) 1px, transparent 1px);
-      background-size: 34px 34px;
-      background-position: 0 0, 17px 17px;
-      mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 10%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 10%, transparent 80%);
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 35%, rgba(4, 7, 16, 0.16) 0%, rgba(2, 4, 10, 0.56) 100%),
+        linear-gradient(180deg, rgba(2, 4, 10, 0.34) 0%, rgba(2, 4, 10, 0.22) 45%, rgba(2, 3, 9, 0.62) 100%);
     }
 
-    /* Ambient floating glowing bokeh orbs */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(65px);
-      opacity: 0.45;
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 340px; height: 340px;
-      top: -90px; left: -60px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
-    }
-    .orb-2 {
-      width: 320px; height: 320px;
-      top: 60px; right: -80px;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.45), transparent 70%);
-      animation-delay: -5s;
-    }
-    .orb-3 {
-      width: 280px; height: 280px;
-      bottom: -80px; left: 30%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.35), transparent 70%);
-      animation-delay: -10s;
-    }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, 32px) scale(1.08); }
+    @keyframes cosmosFloat {
+      0%   { transform: scale(1.02) translate(0, 0); }
+      100% { transform: scale(1.08) translate(-1.2%, -1.2%); }
     }
 
     canvas#sparks {
@@ -119,7 +95,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.58;
+      opacity: 0.92;
     }
 
     /* Main Centered Container */
@@ -657,16 +633,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .profile, .social-row, .links-stack { animation: none; }
+      .bg-cosmos, .profile, .social-row, .links-stack { animation: none; }
       canvas#sparks { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="bg-layer" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="bg-cosmos"></div>
   </div>
   <canvas id="sparks" aria-hidden="true"></canvas>
 
@@ -904,13 +878,13 @@
       }
     });
 
-    // Ultra-lightweight ambient cyan & gold sparks canvas
+    // Live Deep-Space Twinkling Starfield + Occasional Shooting Stars Canvas
     const canvas = document.getElementById('sparks');
     const ctx = canvas.getContext('2d');
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReduced && ctx) {
-      let w, h, particles = [];
+      let w, h, stars = [], shooters = [];
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
@@ -918,40 +892,95 @@
       resize();
       window.addEventListener('resize', resize);
 
-      const count = Math.min(34, Math.floor(window.innerWidth / 28) + 12);
+      const palette = [
+        [255, 255, 255],
+        [210, 238, 255],
+        [147, 197, 253],
+        [254, 240, 138],
+        [196, 181, 253]
+      ];
+      const count = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 9500) + 45);
       for (let i = 0; i < count; i++) {
-        particles.push({
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.8 + 0.6,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: -(Math.random() * 0.35 + 0.12),
-          gold: Math.random() > 0.55,
-          a: Math.random() * 0.55 + 0.2,
-          p: Math.random() * Math.PI * 2
+          r: Math.random() * 1.45 + 0.35,
+          vx: (Math.random() - 0.5) * 0.05,
+          vy: -(Math.random() * 0.08 + 0.01),
+          col,
+          baseA: Math.random() * 0.65 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.032 + 0.01
         });
       }
 
-      function tick() {
+      let nextShoot = performance.now() + 2600;
+      function spawnShooter() {
+        shooters.push({
+          x: Math.random() * w * 0.8 + w * 0.1,
+          y: Math.random() * h * 0.35,
+          vx: (Math.random() > 0.4 ? 1 : -1) * (Math.random() * 6 + 7),
+          vy: Math.random() * 3.5 + 3.5,
+          len: Math.random() * 75 + 65,
+          life: 1.0
+        });
+      }
+
+      function tick(now) {
         ctx.clearRect(0, 0, w, h);
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.p += 0.025;
-          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
-          const alpha = p.a * (0.65 + 0.35 * Math.sin(p.p));
+
+        // Twinkling cosmos stars
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += s.speed;
+          if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+          if (s.x < -4) s.x = w + 4;
+          if (s.x > w + 4) s.x = -4;
+          const a = s.baseA * (0.45 + 0.55 * Math.sin(s.phase));
+          const [r, g, b] = s.col;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold
-            ? `rgba(250, 204, 21, ${alpha})`
-            : `rgba(56, 189, 248, ${alpha})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
           ctx.fill();
+          if (s.r > 1.35 && a > 0.65) {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 2.4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${r},${g},${b},${(a * 0.18).toFixed(3)})`;
+            ctx.fill();
+          }
         }
+
+        // Occasional delicate shooting star
+        if (now > nextShoot) {
+          spawnShooter();
+          nextShoot = now + 4200 + Math.random() * 4800;
+        }
+        for (let i = shooters.length - 1; i >= 0; i--) {
+          const sh = shooters[i];
+          sh.x += sh.vx;
+          sh.y += sh.vy;
+          sh.life -= 0.022;
+          if (sh.life <= 0) { shooters.splice(i, 1); continue; }
+          const mag = Math.hypot(sh.vx, sh.vy) || 1;
+          const tx = sh.x - (sh.vx / mag) * sh.len;
+          const ty = sh.y - (sh.vy / mag) * sh.len;
+          const grad = ctx.createLinearGradient(sh.x, sh.y, tx, ty);
+          grad.addColorStop(0, `rgba(255,255,255,${(sh.life * 0.9).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(56,189,248,${(sh.life * 0.55).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(56,189,248,0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(sh.x, sh.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+        }
+
         requestAnimationFrame(tick);
       }
-      tick();
+      requestAnimationFrame(tick);
     }
   </script>
 </body>
